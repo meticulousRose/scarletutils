@@ -1,6 +1,7 @@
 #include <Geode/modify/GameObject.hpp>
 #include "../includes.hpp"
 
+import Utils;
 import StateManager;
 static auto& sm = StateManager::get();
 

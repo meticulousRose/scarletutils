@@ -5,6 +5,7 @@ module;
 
 export module GUI;
 
+import Utils;
 import StateManager;
 
 export struct ScarletUtilsGUI {
