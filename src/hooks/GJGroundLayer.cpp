@@ -1,11 +1,12 @@
-#include "../includes.hpp"
 #include <Geode/modify/GJGroundLayer.hpp>
+#include "../includes.hpp"
 
-using namespace geode::prelude;
+import StateManager;
+static auto& sm = StateManager::get();
 
 class $modify(ScarletGJGroundLayer, GJGroundLayer) {
     static GJGroundLayer* create(int groundID, int lineType) {
-        if (layoutMode) {
+        if(sm.layoutMode) {
             groundID = 1;
             lineType = 1;
         }

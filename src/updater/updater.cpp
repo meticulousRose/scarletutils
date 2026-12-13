@@ -28,8 +28,9 @@ namespace ScarletUtils::UpdateHook {
 #ifdef GEODE_IS_MACOS
 static bool g_inBaseGameLayerUpdate = false;
 
-class $modify(GJBaseGameLayer) {
-    void update(float dt) {
+class $modify (GJBaseGameLayer) {
+    void update(float dt)
+    {
         g_inBaseGameLayerUpdate = true;
         GJBaseGameLayer::update(dt);
         g_inBaseGameLayerUpdate = false;
@@ -37,20 +38,21 @@ class $modify(GJBaseGameLayer) {
 };
 #endif
 
-class $modify(GJBaseGameLayer) {
+class $modify (GJBaseGameLayer) {
 #ifndef GEODE_IS_MACOS
-    void processCommands(float dt, bool isHalfTick, bool isLastTick) {
-        for (auto& func : ScarletUtils::UpdateHook::g_preTps) {
+    void processCommands(float dt, bool isHalfTick, bool isLastTick)
+    {
+        for(auto& func : ScarletUtils::UpdateHook::g_preTps) {
             func(isHalfTick);
         }
 
         GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
 
-        for (auto& func : ScarletUtils::UpdateHook::g_postTps) {
+        for(auto& func : ScarletUtils::UpdateHook::g_postTps) {
             func(isHalfTick);
         }
 
-        for (auto& func : ScarletUtils::UpdateHook::g_latePostTps) {
+        for(auto& func : ScarletUtils::UpdateHook::g_latePostTps) {
             func(isHalfTick);
         }
     }
@@ -60,24 +62,24 @@ class $modify(GJBaseGameLayer) {
     }
 
     void processQueuedButtons(float dt, bool clearInputQueue) {
-        if (!g_inBaseGameLayerUpdate) {
+        if(!g_inBaseGameLayerUpdate) {
             GJBaseGameLayer::processQueuedButtons(dt, clearInputQueue);
             return;
         }
 
         bool isHalfTick = m_isBetweenSteps;
 
-        for (auto& func : ScarletUtils::UpdateHook::g_preTps) {
+        for(auto& func : ScarletUtils::UpdateHook::g_preTps) {
             func(isHalfTick);
         }
 
         GJBaseGameLayer::processQueuedButtons(dt, clearInputQueue);
 
-        for (auto& func : ScarletUtils::UpdateHook::g_postTps) {
+        for(auto& func : ScarletUtils::UpdateHook::g_postTps) {
             func(isHalfTick);
         }
 
-        for (auto& func : ScarletUtils::UpdateHook::g_latePostTps) {
+        for(auto& func : ScarletUtils::UpdateHook::g_latePostTps) {
             func(isHalfTick);
         }
     }

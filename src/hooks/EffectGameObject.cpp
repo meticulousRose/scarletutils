@@ -1,11 +1,12 @@
-#include "../includes.hpp"
 #include <Geode/modify/EffectGameObject.hpp>
+#include "../includes.hpp"
 
-using namespace geode::prelude;
+import StateManager;
+static auto& sm = StateManager::get();
 
 class $modify(ScarletEffectGameObject, EffectGameObject) {
     void playTriggerEffect() {
-        if (!noEffect)
-        EffectGameObject::playTriggerEffect();
+        if(!sm.noEffect)
+            EffectGameObject::playTriggerEffect();
     }
 };

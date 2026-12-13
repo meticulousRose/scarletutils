@@ -1,14 +1,15 @@
 #include "../includes.hpp"
 #include <Geode/modify/RingObject.hpp>
 
-using namespace geode::prelude;
+import StateManager;
+static auto& sm = StateManager::get();
 
 class $modify(ScarletUtilsRingObjectHook, RingObject) {
-	void spawnCircle() {
-        	static int lastOrb;
-		if (!noEffect || !(optimizeStackedOrbs && optimizeRingJump && lastOrb == this->m_objectID))
-			RingObject::spawnCircle();
-		optimizeRingJump = true;
-        	lastOrb = this->m_objectID;
-	}
+    void spawnCircle() {
+        static int lastOrb;
+        if(!sm.noEffect || !(sm.optimizeStackedOrbs && sm.optimizeRingJump && lastOrb == this->m_objectID))
+            RingObject::spawnCircle();
+        sm.optimizeRingJump = true;
+        lastOrb             = this->m_objectID;
+    }
 };

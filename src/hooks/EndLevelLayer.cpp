@@ -1,11 +1,12 @@
-#include "../includes.hpp"
 #include <Geode/modify/EndLevelLayer.hpp>
+#include "../includes.hpp"
 
-using namespace geode::prelude;
+import StateManager;
+static auto& sm = StateManager::get();
 
 class $modify(ScarletEndLevelLayer, EndLevelLayer) {
     void showLayer(bool instant) {
-        if (!hideEndscreen)
-        EndLevelLayer::showLayer(instant);
+        if(!sm.hideEndscreen)
+            EndLevelLayer::showLayer(instant);
     }
 };

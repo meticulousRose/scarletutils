@@ -1,14 +1,13 @@
-#include "../includes.hpp"
 #include <Geode/modify/PauseLayer.hpp>
-
-using namespace geode::prelude;
+#include "imgui-cocos.hpp"
+#include "../includes.hpp"
 
 class $modify(ScarletUtilsPauseLayerHook, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();
 
         auto rightButtonMenu = this->getChildByIDRecursive("right-button-menu");
-        if (!rightButtonMenu) return;
+        if(!rightButtonMenu) return;
 
         auto sprite = CCSprite::create("logo-button.png"_spr);
 
@@ -25,6 +24,6 @@ class $modify(ScarletUtilsPauseLayerHook, PauseLayer) {
     }
 
     void onButton(CCObject* sender) {
-        menuVisible = !menuVisible;
+        ImGuiCocos::get().toggle();
     }
 };

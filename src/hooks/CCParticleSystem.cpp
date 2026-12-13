@@ -1,12 +1,13 @@
-#include "../includes.hpp"
 #include <Geode/modify/CCParticleSystem.hpp>
+#include "../includes.hpp"
 
-using namespace geode::prelude;
+import StateManager;
+static auto& sm = StateManager::get();
 
 class $modify(ScarletCCParticleSystem, CCParticleSystem) {
-	void update(float dt) {
-		update(dt);
-		if (noEffect)
-		this->setVisible(false);
-    	}
+    void update(float dt) {
+        update(dt);
+        if(sm.noEffect)
+            this->setVisible(false);
+    }
 };
