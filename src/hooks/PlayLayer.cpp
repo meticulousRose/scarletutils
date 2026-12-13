@@ -80,14 +80,13 @@ class $modify(ScarletPlayLayer, PlayLayer) {
         if(sm.flipOnDeath && sm.flipPlayer != 0) {
             if(sm.flipOnDeathP1 && sm.flipPlayer == 1 || sm.flipOnDeathBoth) {
                 if(!sm.flipOnDeathSwift) {
-                    if(sm.flipOnDeathLogicP1) {
+                    if(sm.flipOnDeathLogicP1)
                         queueButton(
                             static_cast<int>(PlayerButton::Jump), true, false ^
                             GameManager::sharedState()->getGameVariable(
                                 GameVar::Flip2PlayerControls
                             ), 0.0
                         );
-                    }
                     sm.flipPlayer         = 0;
                     sm.flipOnDeathLogicP1 = !sm.flipOnDeathLogicP1;
                 } else {
@@ -108,14 +107,13 @@ class $modify(ScarletPlayLayer, PlayLayer) {
             }
             if(sm.flipOnDeathP2 && sm.flipPlayer == 2 || sm.flipOnDeathBoth) {
                 if(!sm.flipOnDeathSwift) {
-                    if(sm.flipOnDeathLogicP2 || sm.flipOnDeathSwift) {
+                    if(sm.flipOnDeathLogicP2 || sm.flipOnDeathSwift)
                         queueButton(
                             static_cast<int>(PlayerButton::Jump), true, true ^
                             GameManager::sharedState()->getGameVariable(
                                 GameVar::Flip2PlayerControls
                             ), 0.0
                         );
-                    }
                     sm.flipPlayer         = 0;
                     sm.flipOnDeathLogicP2 = !sm.flipOnDeathLogicP2;
                 } else {
@@ -144,9 +142,8 @@ class $modify(ScarletPlayLayer, PlayLayer) {
     }
 
     static void onModify(auto& self) {
-        if(!self.setHookPriorityPre("PlayLayer::resetLevel", Priority::First)) {
+        if(!self.setHookPriorityPre("PlayLayer::resetLevel", Priority::First))
             geode::log::warn("Failed to set hook priority.");
-        }
     }
 
     void applyStartFade() {
@@ -164,9 +161,8 @@ class $modify(ScarletPlayLayer, PlayLayer) {
             auto removeAction = CCRemoveSelf::create();
             m_startFadeLayer->runAction(CCSequence::create(fadeAction, removeAction, nullptr));
 
-            if(sm.fadeAudio && sm.fadeAudioInDuration > 0) {
+            if(sm.fadeAudio && sm.fadeAudioInDuration > 0)
                 FMODAudioEngine::sharedEngine()->fadeMusic(sm.fadeAudioInDuration, 0, 0.0f, 1.f);
-            }
         }
     }
 
@@ -180,9 +176,8 @@ class $modify(ScarletPlayLayer, PlayLayer) {
         PlayLayer::startGame();
         this->applyStartFade();
 
-        if(sm.restartFirstFrame) {
+        if(sm.restartFirstFrame)
             geode::queueInMainThread([this] { PlayLayer::get()->resetLevel(); });
-        }
     }
 
     void showEndLayer() {
@@ -202,9 +197,8 @@ class $modify(ScarletPlayLayer, PlayLayer) {
 
             m_endFadeLayer->runAction(fadeIn);
 
-            if(sm.fadeAudio && sm.fadeAudioOutDuration > 0) {
+            if(sm.fadeAudio && sm.fadeAudioOutDuration > 0)
                 FMODAudioEngine::sharedEngine()->fadeMusic(sm.fadeAudioOutDuration, 0, 1.0f, 0.0f);
-            }
         }
     }
 

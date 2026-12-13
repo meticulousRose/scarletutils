@@ -6,7 +6,7 @@ module StateManager;
 
 void StateManager::initialize() {
 #ifdef GEODE_IS_WINDOWS
-    HWND hwnd = FindWindow(nullptr, "Geometry Dash");
+    hwnd = FindWindow(nullptr, "Geometry Dash");
 #endif
 
     noDeathEffect = Mod::get()->getSavedValue<bool>("noDeathEffect", false);

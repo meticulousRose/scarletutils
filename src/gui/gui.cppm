@@ -196,9 +196,8 @@ void ScarletUtilsGUI::draw() {
 
             if(ImGui::BeginPopup("straight fly options")) {
                 ImGui::Checkbox("Player 1##ship", &sm.straightFlyP1);
-                if(ImGui::IsItemEdited()) {
+                if(ImGui::IsItemEdited())
                     Mod::get()->setSavedValue<bool>("straightFlyP1", sm.straightFlyP1);
-                }
 
                 ImGui::PushItemWidth(100.f);
                 ImGui::InputDouble(
@@ -214,9 +213,8 @@ void ScarletUtilsGUI::draw() {
                 }
 
                 ImGui::Checkbox("Player 2##ship", &sm.straightFlyP2);
-                if(ImGui::IsItemEdited()) {
+                if(ImGui::IsItemEdited())
                     Mod::get()->setSavedValue<bool>("straightFlyP2", sm.straightFlyP2);
-                }
 
                 ImGui::PushItemWidth(100.f);
                 ImGui::InputDouble(
@@ -246,9 +244,8 @@ void ScarletUtilsGUI::draw() {
 
             if(ImGui::BeginPopup("straight ufo options")) {
                 ImGui::Checkbox("Player 1##ufo", &sm.straightUfoP1);
-                if(ImGui::IsItemEdited()) {
+                if(ImGui::IsItemEdited())
                     Mod::get()->setSavedValue<bool>("straightUfoP1", sm.straightUfoP1);
-                }
 
                 ImGui::PushItemWidth(100.f);
                 ImGui::InputDouble(
@@ -276,9 +273,8 @@ void ScarletUtilsGUI::draw() {
                 }
 
                 ImGui::Checkbox("Player 2##ufo", &sm.straightUfoP2);
-                if(ImGui::IsItemEdited()) {
+                if(ImGui::IsItemEdited())
                     Mod::get()->setSavedValue<bool>("straightUfoP2", sm.straightUfoP2);
-                }
 
                 ImGui::PushItemWidth(100.f);
                 ImGui::InputDouble(
@@ -308,9 +304,8 @@ void ScarletUtilsGUI::draw() {
             }
 
             ImGui::Checkbox("Autoclicker P1", &sm.autoclickerP1);
-            if(ImGui::IsItemEdited()) {
+            if(ImGui::IsItemEdited())
                 sm.autoclickerTimerP1 = INT_MAX;
-            }
 
             ImGui::SameLine();
             if(ImGui::ArrowButton("lep", ImGuiDir_Right))
@@ -322,23 +317,20 @@ void ScarletUtilsGUI::draw() {
                     "Click every frames##p1", &sm.autoclickerEveryP1, 0,
                     0
                 );
-                if(ImGui::IsItemEdited()) {
+                if(ImGui::IsItemEdited())
                     sm.autoclickerEveryP1 = std::max(sm.autoclickerEveryP1, 0);
-                }
 
                 ImGui::InputInt("Hold for frames##p1", &sm.autoclickerHoldP1, 0, 0);
-                if(ImGui::IsItemEdited()) {
+                if(ImGui::IsItemEdited())
                     sm.autoclickerHoldP1 = std::max(sm.autoclickerHoldP1, 1);
-                }
 
                 ImGui::Checkbox("Swift##autoclickP1", &sm.autoclickerSwiftP1);
                 ImGui::EndPopup();
             }
 
             ImGui::Checkbox("Autoclicker P2", &sm.autoclickerP2);
-            if(ImGui::IsItemEdited()) {
+            if(ImGui::IsItemEdited())
                 sm.autoclickerTimerP2 = INT_MAX;
-            }
 
             ImGui::SameLine();
             if(ImGui::ArrowButton("wer", ImGuiDir_Right))
@@ -350,14 +342,12 @@ void ScarletUtilsGUI::draw() {
                     "Click every frames##p2", &sm.autoclickerEveryP2, 0,
                     0
                 );
-                if(ImGui::IsItemEdited()) {
+                if(ImGui::IsItemEdited())
                     sm.autoclickerEveryP2 = std::max(sm.autoclickerEveryP2, 0);
-                }
 
                 ImGui::InputInt("Hold for frames##p2", &sm.autoclickerHoldP2, 0, 0);
-                if(ImGui::IsItemEdited()) {
+                if(ImGui::IsItemEdited())
                     sm.autoclickerHoldP2 = std::max(sm.autoclickerHoldP2, 1);
-                }
 
                 ImGui::Checkbox("Swift##autoclickP2", &sm.autoclickerSwiftP2);
                 ImGui::EndPopup();
@@ -394,9 +384,8 @@ void ScarletUtilsGUI::draw() {
         if(ImGui::BeginTabItem("Visual")) {
 #ifndef GEODE_IS_ANDROID
             ImGui::Checkbox("Level Fade In/Out", &sm.fadeLevel);
-            if(ImGui::IsItemEdited()) {
+            if(ImGui::IsItemEdited())
                 Mod::get()->setSavedValue<bool>("fadeLevel", sm.fadeLevel);
-            }
             if(ImGui::IsItemHovered()) {
                 ImGui::BeginTooltip();
                 ImGui::Text("Levels will fade in and out on level start/end.");
@@ -437,9 +426,8 @@ void ScarletUtilsGUI::draw() {
             }
 
             ImGui::Checkbox("Audio Fade In/Out", &sm.fadeAudio);
-            if(ImGui::IsItemEdited()) {
+            if(ImGui::IsItemEdited())
                 Mod::get()->setSavedValue<bool>("fadeAudio", sm.fadeAudio);
-            }
             if(ImGui::IsItemHovered()) {
                 ImGui::BeginTooltip();
                 ImGui::Text("Music will fade in and out on level start/end.");
@@ -480,9 +468,8 @@ void ScarletUtilsGUI::draw() {
             }
 
             ImGui::Checkbox("Hide Endscreen", &sm.hideEndscreen);
-            if(ImGui::IsItemEdited()) {
+            if(ImGui::IsItemEdited())
                 Mod::get()->setSavedValue<bool>("hideEndscreen", sm.hideEndscreen);
-            }
             if(ImGui::IsItemHovered()) {
                 ImGui::BeginTooltip();
                 ImGui::Text(
@@ -492,20 +479,17 @@ void ScarletUtilsGUI::draw() {
             }
 
             ImGui::Checkbox("Hide New Best", &sm.hideNewBest);
-            if(ImGui::IsItemEdited()) {
+            if(ImGui::IsItemEdited())
                 Mod::get()->setSavedValue<bool>("hideNewBest", sm.hideNewBest);
-            }
 #endif
 
             ImGui::Checkbox("No Death Effect", &sm.noDeathEffect);
-            if(ImGui::IsItemEdited()) {
+            if(ImGui::IsItemEdited())
                 Mod::get()->setSavedValue<bool>("noDeathEffect", sm.noDeathEffect);
-            }
 
             ImGui::Checkbox("No Effects", &sm.noEffect);
-            if(ImGui::IsItemEdited()) {
+            if(ImGui::IsItemEdited())
                 Mod::get()->setSavedValue<bool>("noEffect", sm.noEffect);
-            }
             if(ImGui::IsItemHovered()) {
                 ImGui::BeginTooltip();
                 ImGui::Text("Stops most effects from rendering.");
@@ -569,9 +553,8 @@ void ScarletUtilsGUI::draw() {
                 ImGui::Text("Clicking multiple orbs in a frame will only trigger one effect.");
                 ImGui::EndTooltip();
             }
-            if(ImGui::IsItemEdited()) {
+            if(ImGui::IsItemEdited())
                 Mod::get()->setSavedValue<bool>("optimizeStackedOrbs", sm.optimizeStackedOrbs);
-            }
             ImGui::EndTabItem();
         }
         ImGui::EndTabBar();

@@ -6,7 +6,7 @@ static auto& sm = StateManager::get();
 
 class $modify(ScarletCCParticleSystem, CCParticleSystem) {
     void update(float dt) {
-        update(dt);
+        CCParticleSystem::update(dt);
         if(sm.noEffect)
             this->setVisible(false);
     }

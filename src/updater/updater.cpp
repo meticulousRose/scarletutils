@@ -44,19 +44,16 @@ class $modify (GJBaseGameLayer) {
 #ifndef GEODE_IS_MACOS
     void processCommands(float dt, bool isHalfTick, bool isLastTick)
     {
-        for(auto& func : ScarletUtils::UpdateHook::g_preTps) {
+        for(auto& func : ScarletUtils::UpdateHook::g_preTps)
             func(isHalfTick);
-        }
 
         GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
 
-        for(auto& func : ScarletUtils::UpdateHook::g_postTps) {
+        for(auto& func : ScarletUtils::UpdateHook::g_postTps)
             func(isHalfTick);
-        }
 
-        for(auto& func : ScarletUtils::UpdateHook::g_latePostTps) {
+        for(auto& func : ScarletUtils::UpdateHook::g_latePostTps)
             func(isHalfTick);
-        }
     }
 #else
     static void onModify(auto& self) {

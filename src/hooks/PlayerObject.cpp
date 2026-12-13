@@ -11,7 +11,7 @@ class $modify(ScarletPlayerObject, PlayerObject) {
     }
 
     void propellPlayer(float yVelocity, bool noEffects, int objectType) {
-        if(objectType == 10) {
+        if(objectType == 10)
             if(!sm.clickedJumpPad && sm.clickGravityPads) {
                 GJBaseGameLayer::get()->queueButton(
                     static_cast<int>(PlayerButton::Jump), true,
@@ -27,12 +27,11 @@ class $modify(ScarletPlayerObject, PlayerObject) {
                 );
                 sm.clickedJumpPad = true;
             }
-        }
         PlayerObject::propellPlayer(yVelocity, noEffects, objectType);
     }
 
     void bumpPlayer(float bumpMod, int objectType, bool noEffects, GameObject* object) {
-        if(objectType == 9 || objectType == 8 || objectType == 34) {
+        if(objectType == 9 || objectType == 8 || objectType == 34)
             if(!sm.clickedJumpPad && sm.clickJumpPads) {
                 GJBaseGameLayer::get()->queueButton(
                     static_cast<int>(PlayerButton::Jump), true,
@@ -48,7 +47,6 @@ class $modify(ScarletPlayerObject, PlayerObject) {
                 );
                 sm.clickedJumpPad = true;
             }
-        }
         PlayerObject::bumpPlayer(bumpMod, objectType, noEffects, object);
     }
 

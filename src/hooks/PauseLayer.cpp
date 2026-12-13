@@ -6,10 +6,10 @@ class $modify(ScarletUtilsPauseLayerHook, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();
 
-        auto rightButtonMenu = this->getChildByIDRecursive("right-button-menu");
+        const auto rightButtonMenu = this->getChildByIDRecursive("right-button-menu");
         if(!rightButtonMenu) return;
 
-        auto sprite = CCSprite::create("logo-button.png"_spr);
+        const auto sprite = CCSprite::create("logo-button.png"_spr);
 
         auto btn = CCMenuItemSpriteExtra::create(
             sprite,
