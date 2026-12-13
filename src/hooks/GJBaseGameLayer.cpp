@@ -6,9 +6,9 @@
 #include <Geode/binding/PlayLayer.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
 #include "../includes.hpp"
-#include "../updater/updater.hpp"
 #include "Geode/DefaultInclude.hpp"
 
+import Updater;
 import StateManager;
 static auto& sm = StateManager::get();
 

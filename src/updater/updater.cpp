@@ -1,7 +1,9 @@
 // macos fix by gwddos
+module;
 
-#include "updater.hpp"
 #include <Geode/modify/GJBaseGameLayer.hpp>
+
+module Updater;
 
 using namespace geode::prelude;
 
@@ -16,12 +18,12 @@ namespace ScarletUtils::UpdateHook {
         g_preTps.push_back(std::move(func));
     }
 
-    void postTps(geode::Function<void(bool)> func) {
-        g_postTps.push_back(std::move(func));
-    }
-
     void latePostTps(geode::Function<void(bool)> func) {
         g_latePostTps.push_back(std::move(func));
+    }
+
+    void postTps(geode::Function<void(bool)> func) {
+        g_postTps.push_back(std::move(func));
     }
 }
 
