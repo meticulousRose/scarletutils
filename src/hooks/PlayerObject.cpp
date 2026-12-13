@@ -1,5 +1,3 @@
-#include <Geode/Enums.hpp>
-#include <Geode/binding/RingObject.hpp>
 #include <Geode/modify/PlayerObject.hpp>
 #include "../includes.hpp"
 

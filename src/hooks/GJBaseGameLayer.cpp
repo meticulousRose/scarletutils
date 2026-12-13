@@ -1,12 +1,5 @@
-#include <Geode/Enums.hpp>
-#include <Geode/binding/CheckpointObject.hpp>
-#include <Geode/binding/GJBaseGameLayer.hpp>
-#include <Geode/binding/LevelEditorLayer.hpp>
-#include <Geode/binding/PlayerButtonCommand.hpp>
-#include <Geode/binding/PlayLayer.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
 #include "../includes.hpp"
-#include "Geode/DefaultInclude.hpp"
 
 import Updater;
 import StateManager;
