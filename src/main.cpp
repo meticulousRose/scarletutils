@@ -3,7 +3,7 @@
 
 import GUI;
 
-$on_mod (Loaded) {
+$on_mod(Loaded) {
     listenForKeybindSettingPresses(
         "scarlet.utils/menu",
         [](const Keybind& keybind, bool down, bool repeat, double timestamp) {
@@ -12,20 +12,10 @@ $on_mod (Loaded) {
         }
     );
 
-#ifdef GEODE_IS_DESKTOP
-    float fontSize = 21.f;
-#else
-    float fontSize = 36.f;
-#endif
-
     ImGuiCocos::get()
        .setup(
-            [] {
-                ScarletUtilsGUI::setup();
-            }
+            [] { ScarletUtilsGUI::setup(); }
         ).draw(
-            [] {
-                ScarletUtilsGUI::draw();
-            }
+            [] { ScarletUtilsGUI::draw(); }
         ).setVisible(false); // hide on launch
 }
