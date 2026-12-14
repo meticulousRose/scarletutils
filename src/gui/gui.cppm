@@ -23,9 +23,7 @@ void ScarletUtilsGUI::setup() {
 #endif
 
     auto* font = ImGui::GetIO().Fonts->AddFontFromFileTTF(
-        (Mod::get()->getResourcesDir() / "font.ttf").string().c_str(),
-        fontSize
-    );
+        (Mod::get()->getResourcesDir() / "font.ttf").string().c_str(), fontSize);
     ImGui::GetIO().FontDefault = font;
 
     ImGuiStyle& style = ImGui::GetStyle();
@@ -118,11 +116,7 @@ void ScarletUtilsGUI::setup() {
 void ScarletUtilsGUI::draw() {
     auto& sm = StateManager::get();
 
-    ImGui::Begin(
-        "Scarlet Utils", nullptr,
-        ImGuiWindowFlags_NoCollapse |
-        ImGuiWindowFlags_AlwaysAutoResize
-    );
+    ImGui::Begin("Scarlet Utils", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize);
 
     if(ImGui::BeginTabBar("main")) {
         if(ImGui::BeginTabItem("Gameplay")) {
@@ -184,9 +178,7 @@ void ScarletUtilsGUI::draw() {
             if(ImGui::IsItemHovered()) {
                 ImGui::BeginTooltip();
                 ImGui::Text("Attempts to stabilize your ship.");
-                ImGui::Text(
-                    "Known to drift under certain circumstances, please don't report this as a bug."
-                );
+                ImGui::Text("Known to drift under certain circumstances, please don't report this as a bug.");
                 ImGui::EndTooltip();
             }
 
@@ -200,16 +192,10 @@ void ScarletUtilsGUI::draw() {
                     Mod::get()->setSavedValue<bool>("straightFlyP1", sm.straightFlyP1);
 
                 ImGui::PushItemWidth(100.f);
-                ImGui::InputDouble(
-                    "Threshold##p1ship", &sm.straightFlyThresholdP1,
-                    0.0, 0.0, "%.2f"
-                );
+                ImGui::InputDouble("Threshold##p1ship", &sm.straightFlyThresholdP1, 0.0, 0.0, "%.2f");
                 if(ImGui::IsItemEdited()) {
                     sm.straightFlyThresholdP1 = std::max(sm.straightFlyThresholdP1, 0.0);
-                    Mod::get()->setSavedValue<double>(
-                        "straightFlyThresholdP1",
-                        sm.straightFlyThresholdP1
-                    );
+                    Mod::get()->setSavedValue<double>("straightFlyThresholdP1", sm.straightFlyThresholdP1);
                 }
 
                 ImGui::Checkbox("Player 2##ship", &sm.straightFlyP2);
@@ -217,16 +203,10 @@ void ScarletUtilsGUI::draw() {
                     Mod::get()->setSavedValue<bool>("straightFlyP2", sm.straightFlyP2);
 
                 ImGui::PushItemWidth(100.f);
-                ImGui::InputDouble(
-                    "Threshold##p2ship", &sm.straightFlyThresholdP2,
-                    0.0, 0.0, "%.2f"
-                );
+                ImGui::InputDouble("Threshold##p2ship", &sm.straightFlyThresholdP2, 0.0, 0.0, "%.2f");
                 if(ImGui::IsItemEdited()) {
                     sm.straightFlyThresholdP2 = std::max(sm.straightFlyThresholdP2, 0.0);
-                    Mod::get()->setSavedValue<double>(
-                        "straightFlyThresholdP2",
-                        sm.straightFlyThresholdP2
-                    );
+                    Mod::get()->setSavedValue<double>("straightFlyThresholdP2", sm.straightFlyThresholdP2);
                 }
                 ImGui::EndPopup();
             }
@@ -248,28 +228,16 @@ void ScarletUtilsGUI::draw() {
                     Mod::get()->setSavedValue<bool>("straightUfoP1", sm.straightUfoP1);
 
                 ImGui::PushItemWidth(100.f);
-                ImGui::InputDouble(
-                    "Y Position Target##p1ufo",
-                    &sm.straightUfoTargetP1, 0.0, 0.0, "%.5f"
-                );
+                ImGui::InputDouble("Y Position Target##p1ufo", &sm.straightUfoTargetP1, 0.0, 0.0, "%.5f");
                 if(ImGui::IsItemEdited()) {
                     sm.straightUfoTargetP1 = std::max(sm.straightUfoTargetP1, 0.0);
-                    Mod::get()->setSavedValue<double>(
-                        "straightUfoTargetP1",
-                        sm.straightUfoTargetP1
-                    );
+                    Mod::get()->setSavedValue<double>("straightUfoTargetP1", sm.straightUfoTargetP1);
                 }
 
-                ImGui::InputDouble(
-                    "Threshold##p1ufo", &sm.straightUfoThresholdP1,
-                    0.0, 0.0, "%.5f"
-                );
+                ImGui::InputDouble("Threshold##p1ufo", &sm.straightUfoThresholdP1, 0.0, 0.0, "%.5f");
                 if(ImGui::IsItemEdited()) {
                     sm.straightUfoThresholdP1 = std::max(sm.straightUfoThresholdP1, 0.0);
-                    Mod::get()->setSavedValue<double>(
-                        "straightUfoThresholdP1",
-                        sm.straightUfoThresholdP1
-                    );
+                    Mod::get()->setSavedValue<double>("straightUfoThresholdP1", sm.straightUfoThresholdP1);
                 }
 
                 ImGui::Checkbox("Player 2##ufo", &sm.straightUfoP2);
@@ -277,28 +245,16 @@ void ScarletUtilsGUI::draw() {
                     Mod::get()->setSavedValue<bool>("straightUfoP2", sm.straightUfoP2);
 
                 ImGui::PushItemWidth(100.f);
-                ImGui::InputDouble(
-                    "Y Position Target##p2ufo",
-                    &sm.straightUfoTargetP2, 0.0, 0.0, "%.5f"
-                );
+                ImGui::InputDouble("Y Position Target##p2ufo", &sm.straightUfoTargetP2, 0.0, 0.0, "%.5f");
                 if(ImGui::IsItemEdited()) {
                     sm.straightUfoTargetP2 = std::max(sm.straightUfoTargetP2, 0.0);
-                    Mod::get()->setSavedValue<double>(
-                        "straightUfoTargetP2",
-                        sm.straightUfoTargetP2
-                    );
+                    Mod::get()->setSavedValue<double>("straightUfoTargetP2", sm.straightUfoTargetP2);
                 }
 
-                ImGui::InputDouble(
-                    "Threshold##p2ufo", &sm.straightUfoThresholdP2,
-                    0.0, 0.0, "%.5f"
-                );
+                ImGui::InputDouble("Threshold##p2ufo", &sm.straightUfoThresholdP2, 0.0, 0.0, "%.5f");
                 if(ImGui::IsItemEdited()) {
                     sm.straightUfoThresholdP2 = std::max(sm.straightUfoThresholdP2, 0.0);
-                    Mod::get()->setSavedValue<double>(
-                        "straightUfoThresholdP2",
-                        sm.straightUfoThresholdP2
-                    );
+                    Mod::get()->setSavedValue<double>("straightUfoThresholdP2", sm.straightUfoThresholdP2);
                 }
                 ImGui::EndPopup();
             }
@@ -313,10 +269,7 @@ void ScarletUtilsGUI::draw() {
 
             if(ImGui::BeginPopup("autoclicker p1 options")) {
                 ImGui::PushItemWidth(100.f);
-                ImGui::InputInt(
-                    "Click every frames##p1", &sm.autoclickerEveryP1, 0,
-                    0
-                );
+                ImGui::InputInt("Click every frames##p1", &sm.autoclickerEveryP1, 0, 0);
                 if(ImGui::IsItemEdited())
                     sm.autoclickerEveryP1 = std::max(sm.autoclickerEveryP1, 0);
 
@@ -338,10 +291,7 @@ void ScarletUtilsGUI::draw() {
 
             if(ImGui::BeginPopup("autoclicker p2 options")) {
                 ImGui::PushItemWidth(100.f);
-                ImGui::InputInt(
-                    "Click every frames##p2", &sm.autoclickerEveryP2, 0,
-                    0
-                );
+                ImGui::InputInt("Click every frames##p2", &sm.autoclickerEveryP2, 0, 0);
                 if(ImGui::IsItemEdited())
                     sm.autoclickerEveryP2 = std::max(sm.autoclickerEveryP2, 0);
 
@@ -399,28 +349,16 @@ void ScarletUtilsGUI::draw() {
 
             if(ImGui::BeginPopup("level fade options")) {
                 ImGui::PushItemWidth(100.f);
-                ImGui::InputDouble(
-                    "Fade In##level", &sm.fadeLevelInDuration, 0.0,
-                    0.0, "%.2f"
-                );
+                ImGui::InputDouble("Fade In##level", &sm.fadeLevelInDuration, 0.0, 0.0, "%.2f");
                 if(ImGui::IsItemEdited()) {
                     sm.fadeLevelInDuration = std::max(sm.fadeLevelInDuration, 0.0);
-                    Mod::get()->setSavedValue<double>(
-                        "fadeLevelInDuration",
-                        sm.fadeLevelInDuration
-                    );
+                    Mod::get()->setSavedValue<double>("fadeLevelInDuration", sm.fadeLevelInDuration);
                 }
 
-                ImGui::InputDouble(
-                    "Fade Out##level", &sm.fadeLevelOutDuration, 0.0,
-                    0.0, "%.2f"
-                );
+                ImGui::InputDouble("Fade Out##level", &sm.fadeLevelOutDuration, 0.0, 0.0, "%.2f");
                 if(ImGui::IsItemEdited()) {
                     sm.fadeLevelOutDuration = std::max(sm.fadeLevelOutDuration, 0.0);
-                    Mod::get()->setSavedValue<double>(
-                        "fadeLevelOutDuration",
-                        sm.fadeLevelOutDuration
-                    );
+                    Mod::get()->setSavedValue<double>("fadeLevelOutDuration", sm.fadeLevelOutDuration);
                 }
                 ImGui::EndPopup();
             }
@@ -441,28 +379,16 @@ void ScarletUtilsGUI::draw() {
 
             if(ImGui::BeginPopup("audio fade options")) {
                 ImGui::PushItemWidth(100.f);
-                ImGui::InputDouble(
-                    "Fade In##audio", &sm.fadeAudioInDuration, 0.0,
-                    0.0, "%.2f"
-                );
+                ImGui::InputDouble("Fade In##audio", &sm.fadeAudioInDuration, 0.0, 0.0, "%.2f");
                 if(ImGui::IsItemEdited()) {
                     sm.fadeAudioInDuration = std::max(sm.fadeAudioInDuration, 0.0);
-                    Mod::get()->setSavedValue<double>(
-                        "fadeAudioInDuration",
-                        sm.fadeAudioInDuration
-                    );
+                    Mod::get()->setSavedValue<double>("fadeAudioInDuration", sm.fadeAudioInDuration);
                 }
 
-                ImGui::InputDouble(
-                    "Fade Out##audio", &sm.fadeAudioOutDuration, 0.0,
-                    0.0, "%.2f"
-                );
+                ImGui::InputDouble("Fade Out##audio", &sm.fadeAudioOutDuration, 0.0, 0.0, "%.2f");
                 if(ImGui::IsItemEdited()) {
                     sm.fadeAudioOutDuration = std::max(sm.fadeAudioOutDuration, 0.0);
-                    Mod::get()->setSavedValue<double>(
-                        "fadeAudioOutDuration",
-                        sm.fadeAudioOutDuration
-                    );
+                    Mod::get()->setSavedValue<double>("fadeAudioOutDuration", sm.fadeAudioOutDuration);
                 }
                 ImGui::EndPopup();
             }
@@ -472,9 +398,7 @@ void ScarletUtilsGUI::draw() {
                 Mod::get()->setSavedValue<bool>("hideEndscreen", sm.hideEndscreen);
             if(ImGui::IsItemHovered()) {
                 ImGui::BeginTooltip();
-                ImGui::Text(
-                    "Disables the statistics dropdown after completing a level."
-                );
+                ImGui::Text("Disables the statistics dropdown after completing a level.");
                 ImGui::EndTooltip();
             }
 
@@ -503,35 +427,26 @@ void ScarletUtilsGUI::draw() {
                 ImGui::OpenPopup("layout mode options");
 
             if(ImGui::BeginPopup("layout mode options")) {
-                static std::array<float, 3> bg =
-                    colorToFloat(sm.layoutModeColorBackground);
+                static std::array<float, 3> bg = colorToFloat(sm.layoutModeColorBackground);
                 ImGui::ColorEdit3("Background", bg.data());
                 if(ImGui::IsItemEdited()) {
                     sm.layoutModeColorBackground = floatToColor(bg.data());
-                    Mod::get()->setSavedValue<ccColor3B>(
-                        "layoutModeColorBackground", sm.layoutModeColorBackground
-                    );
+                    Mod::get()->setSavedValue<ccColor3B>("layoutModeColorBackground", sm.layoutModeColorBackground);
                     ccHSVValue hsv = {0, 0, 0};
                     if(PlayLayer::get())
                         PlayLayer::get()->updateColor(
-                            sm.layoutModeColorBackground, 0.0f, 1000, false, 1.0f, hsv, 0, false, nullptr, 0, 0
-                        );
+                            sm.layoutModeColorBackground, 0.0f, 1000, false, 1.0f, hsv, 0, false, nullptr, 0, 0);
                 }
 
-                static std::array<float, 3> ground =
-                    colorToFloat(sm.layoutModeColorGround);
+                static std::array<float, 3> ground = colorToFloat(sm.layoutModeColorGround);
                 ImGui::ColorEdit3("Ground", ground.data());
                 if(ImGui::IsItemEdited()) {
                     sm.layoutModeColorGround = floatToColor(ground.data());
-                    Mod::get()->setSavedValue<ccColor3B>(
-                        "layoutModeColorGround",
-                        sm.layoutModeColorGround
-                    );
+                    Mod::get()->setSavedValue<ccColor3B>("layoutModeColorGround", sm.layoutModeColorGround);
                     ccHSVValue hsv = {0, 0, 0};
                     if(PlayLayer::get())
                         PlayLayer::get()->updateColor(
-                            sm.layoutModeColorBackground, 0.0f, 1001, false, 1.0f, hsv, 0, false, nullptr, 0, 0
-                        );
+                            sm.layoutModeColorBackground, 0.0f, 1001, false, 1.0f, hsv, 0, false, nullptr, 0, 0);
                 }
 
                 ImGui::EndPopup();
@@ -540,10 +455,8 @@ void ScarletUtilsGUI::draw() {
             ImGui::Checkbox("Restart First Frame", &sm.restartFirstFrame);
             if(ImGui::IsItemHovered()) {
                 ImGui::BeginTooltip();
-                ImGui::Text(
-                    "Useful for rendering levels that break on the first "
-                    "attempt."
-                );
+                ImGui::Text("Useful for rendering levels that break on the first "
+                            "attempt.");
                 ImGui::EndTooltip();
             }
 

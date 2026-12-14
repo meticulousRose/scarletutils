@@ -7,10 +7,9 @@ static auto& sm = StateManager::get();
 
 static constexpr std::bitset<3613> filter = []() {
     std::bitset<3613> set;
-    for(int x : {
-            2015, 15, 16, 17, 221, 743, 744, 899, 900, 915, 1006, 32, 33, 29, 30, 104, 105, 717, 718, 1007, 1520, 2903,
-            3029, 3030, 3031, 2999, 3606, 3612, 3009, 3010, 3014, 3015, 3021, 3020, 1818, 1819, 1612, 1613, 3608
-        })
+    for(int x :
+        {2015, 15, 16, 17, 221, 743, 744, 899, 900, 915, 1006, 32, 33, 29, 30, 104, 105, 717, 718, 1007, 1520, 2903,
+            3029, 3030, 3031, 2999, 3606, 3612, 3009, 3010, 3014, 3015, 3021, 3020, 1818, 1819, 1612, 1613, 3608})
         set.set(x);
     return set;
 }();
@@ -25,8 +24,8 @@ class $modify(ScarletPlayLayer, PlayLayer) {
         if(!PlayLayer::get())
             return PlayLayer::addObject(object);
 
-        if(sm.noEffect && object->m_objectType != GameObjectType::InverseMirrorPortal && object->m_objectType !=
-            GameObjectType::NormalMirrorPortal)
+        if(sm.noEffect && object->m_objectType != GameObjectType::InverseMirrorPortal &&
+            object->m_objectType != GameObjectType::NormalMirrorPortal)
             object->m_hasNoEffects = true;
 
         if(!sm.layoutMode)
@@ -62,8 +61,10 @@ class $modify(ScarletPlayLayer, PlayLayer) {
         if(player->m_isDead || object == m_anticheatSpike)
             return PlayLayer::destroyPlayer(player, object);
 
-        if(sm.noclip && sm.noclipP1 && player == m_player1) return;
-        if(sm.noclip && sm.noclipP2 && player == m_player2) return;
+        if(sm.noclip && sm.noclipP1 && player == m_player1)
+            return;
+        if(sm.noclip && sm.noclipP2 && player == m_player2)
+            return;
 
         PlayLayer::destroyPlayer(player, object);
 
@@ -81,54 +82,30 @@ class $modify(ScarletPlayLayer, PlayLayer) {
             if(sm.flipOnDeathP1 && sm.flipPlayer == 1 || sm.flipOnDeathBoth) {
                 if(!sm.flipOnDeathSwift) {
                     if(sm.flipOnDeathLogicP1)
-                        queueButton(
-                            static_cast<int>(PlayerButton::Jump), true, false ^
-                            GameManager::sharedState()->getGameVariable(
-                                GameVar::Flip2PlayerControls
-                            ), 0.0
-                        );
+                        queueButton(static_cast<int>(PlayerButton::Jump), true,
+                            false ^ GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
                     sm.flipPlayer         = 0;
                     sm.flipOnDeathLogicP1 = !sm.flipOnDeathLogicP1;
                 } else {
-                    queueButton(
-                        static_cast<int>(PlayerButton::Jump), true, false ^
-                        GameManager::sharedState()->getGameVariable(
-                            GameVar::Flip2PlayerControls
-                        ), 0.0
-                    );
-                    queueButton(
-                        static_cast<int>(PlayerButton::Jump), false, false ^
-                        GameManager::sharedState()->getGameVariable(
-                            GameVar::Flip2PlayerControls
-                        ), 0.0
-                    );
+                    queueButton(static_cast<int>(PlayerButton::Jump), true,
+                        false ^ GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                    queueButton(static_cast<int>(PlayerButton::Jump), false,
+                        false ^ GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
                     sm.flipPlayer = 0;
                 }
             }
             if(sm.flipOnDeathP2 && sm.flipPlayer == 2 || sm.flipOnDeathBoth) {
                 if(!sm.flipOnDeathSwift) {
                     if(sm.flipOnDeathLogicP2 || sm.flipOnDeathSwift)
-                        queueButton(
-                            static_cast<int>(PlayerButton::Jump), true, true ^
-                            GameManager::sharedState()->getGameVariable(
-                                GameVar::Flip2PlayerControls
-                            ), 0.0
-                        );
+                        queueButton(static_cast<int>(PlayerButton::Jump), true,
+                            true ^ GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
                     sm.flipPlayer         = 0;
                     sm.flipOnDeathLogicP2 = !sm.flipOnDeathLogicP2;
                 } else {
-                    queueButton(
-                        static_cast<int>(PlayerButton::Jump), true, true ^
-                        GameManager::sharedState()->getGameVariable(
-                            GameVar::Flip2PlayerControls
-                        ), 0.0
-                    );
-                    queueButton(
-                        static_cast<int>(PlayerButton::Jump), false, true ^
-                        GameManager::sharedState()->getGameVariable(
-                            GameVar::Flip2PlayerControls
-                        ), 0.0
-                    );
+                    queueButton(static_cast<int>(PlayerButton::Jump), true,
+                        true ^ GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                    queueButton(static_cast<int>(PlayerButton::Jump), false,
+                        true ^ GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
                     sm.flipPlayer = 0;
                 }
             }
@@ -150,7 +127,8 @@ class $modify(ScarletPlayLayer, PlayLayer) {
         auto m_startFadeLayer = m_fields->m_startFadeLayer;
 
         if(sm.fadeLevel && sm.fadeLevelInDuration > 0) {
-            if(m_startFadeLayer) return;
+            if(m_startFadeLayer)
+                return;
 
             auto winSize     = CCDirector::sharedDirector()->getWinSize();
             m_startFadeLayer = CCLayerColor::create(ccc4(0, 0, 0, 255), winSize.width, winSize.height);
@@ -167,7 +145,8 @@ class $modify(ScarletPlayLayer, PlayLayer) {
     }
 
     void onEnterTransitionDidFinish() {
-        if(sm.layoutMode) GJBaseGameLayer::get()->toggleGlitter(false);
+        if(sm.layoutMode)
+            GJBaseGameLayer::get()->toggleGlitter(false);
 
         PlayLayer::onEnterTransitionDidFinish();
     }

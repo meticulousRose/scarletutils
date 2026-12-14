@@ -14,25 +14,18 @@ namespace ScarletUtils::UpdateHook {
         std::vector<geode::Function<void(bool)>> g_latePostTps;
     }
 
-    void preTps(geode::Function<void(bool)> func) {
-        g_preTps.push_back(std::move(func));
-    }
+    void preTps(geode::Function<void(bool)> func) { g_preTps.push_back(std::move(func)); }
 
-    void latePostTps(geode::Function<void(bool)> func) {
-        g_latePostTps.push_back(std::move(func));
-    }
+    void latePostTps(geode::Function<void(bool)> func) { g_latePostTps.push_back(std::move(func)); }
 
-    void postTps(geode::Function<void(bool)> func) {
-        g_postTps.push_back(std::move(func));
-    }
+    void postTps(geode::Function<void(bool)> func) { g_postTps.push_back(std::move(func)); }
 }
 
 #ifdef GEODE_IS_MACOS
 static bool g_inBaseGameLayerUpdate = false;
 
-class $modify (GJBaseGameLayer) {
-    void update(float dt)
-    {
+class $modify(GJBaseGameLayer) {
+    void update(float dt) {
         g_inBaseGameLayerUpdate = true;
         GJBaseGameLayer::update(dt);
         g_inBaseGameLayerUpdate = false;
@@ -40,10 +33,9 @@ class $modify (GJBaseGameLayer) {
 };
 #endif
 
-class $modify (GJBaseGameLayer) {
+class $modify(GJBaseGameLayer) {
 #ifndef GEODE_IS_MACOS
-    void processCommands(float dt, bool isHalfTick, bool isLastTick)
-    {
+    void processCommands(float dt, bool isHalfTick, bool isLastTick) {
         for(auto& func : ScarletUtils::UpdateHook::g_preTps)
             func(isHalfTick);
 
@@ -56,9 +48,7 @@ class $modify (GJBaseGameLayer) {
             func(isHalfTick);
     }
 #else
-    static void onModify(auto& self) {
-        (void)self.setHookPriority("GJBaseGameLayer::processQueuedButtons", -0x500000);
-    }
+    static void onModify(auto& self) { (void)self.setHookPriority("GJBaseGameLayer::processQueuedButtons", -0x500000); }
 
     void processQueuedButtons(float dt, bool clearInputQueue) {
         if(!g_inBaseGameLayerUpdate) {

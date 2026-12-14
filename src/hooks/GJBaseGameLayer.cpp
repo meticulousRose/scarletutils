@@ -21,19 +21,15 @@ static void runMaintainGravity() {
         bgl->m_queuedButtons.clear();
 
         if((p1holding || (sm.autoclickerHoldingP1 && sm.autoclickerP1)) != p1maintain) {
-            bgl->queueButton(
-                static_cast<int>(PlayerButton::Jump), !bgl->m_player1->m_holdingButtons[1],
-                GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-            );
+            bgl->queueButton(static_cast<int>(PlayerButton::Jump), !bgl->m_player1->m_holdingButtons[1],
+                GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
             sm.autoclickerTimerP1 = INT32_MAX;
         }
 
         if((p2holding || (sm.autoclickerHoldingP2 && sm.autoclickerP2)) != p2maintain &&
             bgl->m_gameState.m_isDualMode && bgl->m_levelSettings->m_twoPlayerMode) {
-            bgl->queueButton(
-                static_cast<int>(PlayerButton::Jump), !bgl->m_player2->m_holdingButtons[1],
-                !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-            );
+            bgl->queueButton(static_cast<int>(PlayerButton::Jump), !bgl->m_player2->m_holdingButtons[1],
+                !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
             sm.autoclickerTimerP2 = INT32_MAX;
         }
     }
@@ -54,10 +50,7 @@ class $modify(ScarletGJBaseGameLayer, GJBaseGameLayer) {
             const auto player       = (button.m_isPlayer2 ^ flipControls) ? m_player2 : m_player1;
 
             if(sm.autoSwift || sm.releaseGravityOrbsPrevent) {
-                std::erase_if(
-                    m_queuedButtons,
-                    [](auto input) { return !input.m_isPush; }
-                );
+                std::erase_if(m_queuedButtons, [](auto input) { return !input.m_isPush; });
                 sm.releaseGravityOrbsPrevent = false;
             }
 
@@ -89,16 +82,16 @@ class $modify(ScarletGJBaseGameLayer, GJBaseGameLayer) {
                         for(size_t i = m_queuedButtons.size() - 1; i > 0; --i) // workaround for geode bug
                             std::swap(m_queuedButtons[i], m_queuedButtons[i - 1]);
 #endif
-                    } else break;
+                    } else
+                        break;
                 }
 
                 for(auto i = 0; i < index; i++) {
                     const auto orb = static_cast<RingObject*>(player->m_touchingRings->objectAtIndex(i));
-                    if(orb->m_objectType == GameObjectType::DropRing && (
-                        sm.blackOrbUfo || sm.straightUfo || sm.clickBlackOrbs)) {
+                    if(orb->m_objectType == GameObjectType::DropRing &&
+                        (sm.blackOrbUfo || sm.straightUfo || sm.clickBlackOrbs)) {
                         if((player->m_yVelocity <= 0 && !player->m_isUpsideDown) ||
-                            (player->m_yVelocity >= 0 && player->m_isUpsideDown) ||
-                            sm.clickBlackOrbs) {
+                            (player->m_yVelocity >= 0 && player->m_isUpsideDown) || sm.clickBlackOrbs) {
                             fakeInput.m_isPush = false;
 #ifndef GEODE_IS_ANDROID
                             m_queuedButtons.insert(m_queuedButtons.begin(), fakeInput);
@@ -117,12 +110,13 @@ class $modify(ScarletGJBaseGameLayer, GJBaseGameLayer) {
                                 std::swap(m_queuedButtons[i], m_queuedButtons[i - 1]);
 #endif
                         }
-                    } else break;
+                    } else
+                        break;
                 }
 
                 for(auto i = 0; i < index; i++)
-                    if(const auto orb = static_cast<RingObject*>(player->m_touchingRings->objectAtIndex(i)); (orb->
-                            m_objectType == GameObjectType::GravityDashRing ||
+                    if(const auto orb = static_cast<RingObject*>(player->m_touchingRings->objectAtIndex(i));
+                        (orb->m_objectType == GameObjectType::GravityDashRing ||
                             orb->m_objectType == GameObjectType::GravityRing ||
                             orb->m_objectType == GameObjectType::GreenRing) &&
                         sm.maintainGravity && !didReleaseGravityOrb) {
@@ -167,16 +161,11 @@ class $modify(ScarletGJBaseGameLayer, GJBaseGameLayer) {
             geode::log::warn("Failed to set hook priority.");
     }
 
-    void updateColor(
-        ccColor3B& color, float fadeTime, int colorID, bool blending, float opacity,
-        ccHSVValue& copyHSV, int colorIDToCopy, bool copyOpacity,
-        EffectGameObject* callerObject, int unk1, int unk2
-    ) {
+    void updateColor(ccColor3B& color, float fadeTime, int colorID, bool blending, float opacity, ccHSVValue& copyHSV,
+        int colorIDToCopy, bool copyOpacity, EffectGameObject* callerObject, int unk1, int unk2) {
         if(!PlayLayer::get() || !sm.layoutMode)
-            return GJBaseGameLayer::updateColor(
-                color, fadeTime, colorID, blending, opacity, copyHSV,
-                colorIDToCopy, copyOpacity, callerObject, unk1, unk2
-            );
+            return GJBaseGameLayer::updateColor(color, fadeTime, colorID, blending, opacity, copyHSV, colorIDToCopy,
+                copyOpacity, callerObject, unk1, unk2);
 
         switch(colorID) {
             case 1000: { // BG
@@ -193,9 +182,7 @@ class $modify(ScarletGJBaseGameLayer, GJBaseGameLayer) {
             }
         }
         GJBaseGameLayer::updateColor(
-            color, fadeTime, colorID, blending, opacity, copyHSV,
-            colorIDToCopy, copyOpacity, callerObject, unk1, unk2
-        );
+            color, fadeTime, colorID, blending, opacity, copyHSV, colorIDToCopy, copyOpacity, callerObject, unk1, unk2);
     }
 
     void createBackground(int background) {
@@ -212,171 +199,133 @@ class $modify(ScarletGJBaseGameLayer, GJBaseGameLayer) {
 };
 
 $execute {
-    ScarletUtils::UpdateHook::preTps(
-        [](bool isHalfTick) {
-            const auto bgl = GJBaseGameLayer::get();
+    ScarletUtils::UpdateHook::preTps([](bool isHalfTick) {
+        const auto bgl = GJBaseGameLayer::get();
 
-            if(sm.layoutMode)
-                bgl->toggleGlitter(false);
-            sm.clickedJumpPad       = false;
-            sm.optimizeRingJump     = false;
-            sm.optimizeStartDashing = false;
-            sm.optimizeStopDashing  = false;
+        if(sm.layoutMode)
+            bgl->toggleGlitter(false);
+        sm.clickedJumpPad       = false;
+        sm.optimizeRingJump     = false;
+        sm.optimizeStartDashing = false;
+        sm.optimizeStopDashing  = false;
 
-            if(sm.straightUfo) {
-                if(sm.straightUfoP1 &&
-                    ((bgl->m_player1->getPositionY() < sm.straightUfoTargetP1 - sm.straightUfoThresholdP1 &&
-                            bgl->m_player1->m_yVelocity <= 0 && !bgl->m_player1->m_isUpsideDown) ||
-                        (bgl->m_player1->getPositionY() > sm.straightUfoTargetP1 + sm.straightUfoThresholdP1 &&
-                            bgl->m_player1->m_yVelocity > 0 && !bgl->m_player1->m_isUpsideDown) ||
-                        (bgl->m_player1->getPositionY() > sm.straightUfoTargetP1 + sm.straightUfoThresholdP1 &&
-                            bgl->m_player1->m_yVelocity >= 0 && bgl->m_player1->m_isUpsideDown) ||
-                        (bgl->m_player1->getPositionY() < sm.straightUfoTargetP1 - sm.straightUfoThresholdP1 &&
-                            bgl->m_player1->m_yVelocity < 0 && bgl->m_player1->m_isUpsideDown))) {
-                    bgl->queueButton(
-                        static_cast<int>(PlayerButton::Jump), false,
-                        GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                    );
-                    bgl->queueButton(
-                        static_cast<int>(PlayerButton::Jump), true,
-                        GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                    );
-                }
-
-                if(sm.straightUfoP2 &&
-                    ((bgl->m_player2->getPositionY() < sm.straightUfoTargetP2 - sm.straightUfoThresholdP2 &&
-                            bgl->m_player2->m_yVelocity <= 0 && !bgl->m_player2->m_isUpsideDown) ||
-                        (bgl->m_player2->getPositionY() > sm.straightUfoTargetP2 + sm.straightUfoThresholdP2 &&
-                            bgl->m_player2->m_yVelocity > 0 && !bgl->m_player2->m_isUpsideDown) ||
-                        (bgl->m_player2->getPositionY() > sm.straightUfoTargetP2 + sm.straightUfoThresholdP2 &&
-                            bgl->m_player2->m_yVelocity >= 0 && bgl->m_player2->m_isUpsideDown) ||
-                        (bgl->m_player2->getPositionY() < sm.straightUfoTargetP2 - sm.straightUfoThresholdP2 &&
-                            bgl->m_player2->m_yVelocity < 0 && bgl->m_player2->m_isUpsideDown))) {
-                    bgl->queueButton(
-                        static_cast<int>(PlayerButton::Jump), false,
-                        !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                    );
-                    bgl->queueButton(
-                        static_cast<int>(PlayerButton::Jump), true,
-                        !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                    );
-                }
+        if(sm.straightUfo) {
+            if(sm.straightUfoP1 &&
+                ((bgl->m_player1->getPositionY() < sm.straightUfoTargetP1 - sm.straightUfoThresholdP1 &&
+                     bgl->m_player1->m_yVelocity <= 0 && !bgl->m_player1->m_isUpsideDown) ||
+                    (bgl->m_player1->getPositionY() > sm.straightUfoTargetP1 + sm.straightUfoThresholdP1 &&
+                        bgl->m_player1->m_yVelocity > 0 && !bgl->m_player1->m_isUpsideDown) ||
+                    (bgl->m_player1->getPositionY() > sm.straightUfoTargetP1 + sm.straightUfoThresholdP1 &&
+                        bgl->m_player1->m_yVelocity >= 0 && bgl->m_player1->m_isUpsideDown) ||
+                    (bgl->m_player1->getPositionY() < sm.straightUfoTargetP1 - sm.straightUfoThresholdP1 &&
+                        bgl->m_player1->m_yVelocity < 0 && bgl->m_player1->m_isUpsideDown))) {
+                bgl->queueButton(static_cast<int>(PlayerButton::Jump), false,
+                    GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                bgl->queueButton(static_cast<int>(PlayerButton::Jump), true,
+                    GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
             }
 
-            if(sm.straightFly) {
-                if(sm.straightFlyP1 &&
-                    ((bgl->m_player1->getYVelocity() < -sm.straightFlyThresholdP1 &&
-                            !bgl->m_player1->m_holdingButtons[1] && !bgl->m_player1->m_isUpsideDown) ||
-                        (bgl->m_player1->getYVelocity() > sm.straightFlyThresholdP1 &&
-                            bgl->m_player1->m_holdingButtons[1] && !bgl->m_player1->m_isUpsideDown) ||
-                        (bgl->m_player1->getYVelocity() > sm.straightFlyThresholdP1 &&
-                            !bgl->m_player1->m_holdingButtons[1] && bgl->m_player1->m_isUpsideDown) ||
-                        (bgl->m_player1->getYVelocity() < -sm.straightFlyThresholdP1 &&
-                            bgl->m_player1->m_holdingButtons[1] && bgl->m_player1->m_isUpsideDown)))
-                    bgl->queueButton(
-                        static_cast<int>(PlayerButton::Jump), !bgl->m_player1->m_holdingButtons[1],
-                        GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                    );
-
-                if(sm.straightFlyP2 &&
-                    ((bgl->m_player2->getYVelocity() < -sm.straightFlyThresholdP2 &&
-                            !bgl->m_player2->m_holdingButtons[1] && !bgl->m_player2->m_isUpsideDown) ||
-                        (bgl->m_player2->getYVelocity() > sm.straightFlyThresholdP2 &&
-                            bgl->m_player2->m_holdingButtons[1] && !bgl->m_player2->m_isUpsideDown) ||
-                        (bgl->m_player2->getYVelocity() > sm.straightFlyThresholdP2 &&
-                            !bgl->m_player2->m_holdingButtons[1] && bgl->m_player2->m_isUpsideDown) ||
-                        (bgl->m_player2->getYVelocity() < -sm.straightFlyThresholdP2 &&
-                            bgl->m_player2->m_holdingButtons[1] && bgl->m_player2->m_isUpsideDown)))
-                    bgl->queueButton(
-                        static_cast<int>(PlayerButton::Jump), !bgl->m_player2->m_holdingButtons[1],
-                        !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                    );
+            if(sm.straightUfoP2 &&
+                ((bgl->m_player2->getPositionY() < sm.straightUfoTargetP2 - sm.straightUfoThresholdP2 &&
+                     bgl->m_player2->m_yVelocity <= 0 && !bgl->m_player2->m_isUpsideDown) ||
+                    (bgl->m_player2->getPositionY() > sm.straightUfoTargetP2 + sm.straightUfoThresholdP2 &&
+                        bgl->m_player2->m_yVelocity > 0 && !bgl->m_player2->m_isUpsideDown) ||
+                    (bgl->m_player2->getPositionY() > sm.straightUfoTargetP2 + sm.straightUfoThresholdP2 &&
+                        bgl->m_player2->m_yVelocity >= 0 && bgl->m_player2->m_isUpsideDown) ||
+                    (bgl->m_player2->getPositionY() < sm.straightUfoTargetP2 - sm.straightUfoThresholdP2 &&
+                        bgl->m_player2->m_yVelocity < 0 && bgl->m_player2->m_isUpsideDown))) {
+                bgl->queueButton(static_cast<int>(PlayerButton::Jump), false,
+                    !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                bgl->queueButton(static_cast<int>(PlayerButton::Jump), true,
+                    !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
             }
-
-            if(sm.autoclickerP1) {
-                if(sm.autoclickerHoldingP1 && sm.autoclickerTimerP1 >= sm.autoclickerHoldP1) {
-                    if(!sm.autoclickerSwiftP1)
-                        bgl->queueButton(
-                            static_cast<int>(PlayerButton::Jump), false,
-                            GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                        );
-                    else {
-                        bgl->queueButton(
-                            static_cast<int>(PlayerButton::Jump), true,
-                            GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                        );
-                        bgl->queueButton(
-                            static_cast<int>(PlayerButton::Jump), false,
-                            GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                        );
-                    }
-                    sm.autoclickerHoldingP1 = false;
-                    sm.autoclickerTimerP1   = 0;
-                }
-                if(!sm.autoclickerHoldingP1 && sm.autoclickerTimerP1 >= sm.autoclickerEveryP1) {
-                    if(!sm.autoclickerSwiftP1)
-                        bgl->queueButton(
-                            static_cast<int>(PlayerButton::Jump), true,
-                            GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                        );
-                    else {
-                        bgl->queueButton(
-                            static_cast<int>(PlayerButton::Jump), true,
-                            GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                        );
-                        bgl->queueButton(
-                            static_cast<int>(PlayerButton::Jump), false,
-                            GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                        );
-                    }
-                    sm.autoclickerHoldingP1 = true;
-                    sm.autoclickerTimerP1   = 0;
-                }
-                sm.autoclickerTimerP1++;
-            }
-            if(sm.autoclickerP2) {
-                if(sm.autoclickerHoldingP2 && sm.autoclickerTimerP2 >= sm.autoclickerHoldP2) {
-                    if(!sm.autoclickerSwiftP2)
-                        bgl->queueButton(
-                            static_cast<int>(PlayerButton::Jump), false,
-                            !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                        );
-                    else {
-                        bgl->queueButton(
-                            static_cast<int>(PlayerButton::Jump), true,
-                            !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                        );
-                        bgl->queueButton(
-                            static_cast<int>(PlayerButton::Jump), false,
-                            !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                        );
-                    }
-                    sm.autoclickerHoldingP2 = false;
-                    sm.autoclickerTimerP2   = 0;
-                }
-                if(!sm.autoclickerHoldingP2 && sm.autoclickerTimerP2 >= sm.autoclickerEveryP2) {
-                    if(!sm.autoclickerSwiftP2)
-                        bgl->queueButton(
-                            static_cast<int>(PlayerButton::Jump), true,
-                            !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                        );
-                    else {
-                        bgl->queueButton(
-                            static_cast<int>(PlayerButton::Jump), true,
-                            !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                        );
-                        bgl->queueButton(
-                            static_cast<int>(PlayerButton::Jump), false,
-                            !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0
-                        );
-                    }
-                    sm.autoclickerHoldingP2 = true;
-                    sm.autoclickerTimerP2   = 0;
-                }
-                sm.autoclickerTimerP2++;
-            }
-
-            runMaintainGravity();
         }
-    );
+
+        if(sm.straightFly) {
+            if(sm.straightFlyP1 &&
+                ((bgl->m_player1->getYVelocity() < -sm.straightFlyThresholdP1 && !bgl->m_player1->m_holdingButtons[1] &&
+                     !bgl->m_player1->m_isUpsideDown) ||
+                    (bgl->m_player1->getYVelocity() > sm.straightFlyThresholdP1 &&
+                        bgl->m_player1->m_holdingButtons[1] && !bgl->m_player1->m_isUpsideDown) ||
+                    (bgl->m_player1->getYVelocity() > sm.straightFlyThresholdP1 &&
+                        !bgl->m_player1->m_holdingButtons[1] && bgl->m_player1->m_isUpsideDown) ||
+                    (bgl->m_player1->getYVelocity() < -sm.straightFlyThresholdP1 &&
+                        bgl->m_player1->m_holdingButtons[1] && bgl->m_player1->m_isUpsideDown)))
+                bgl->queueButton(static_cast<int>(PlayerButton::Jump), !bgl->m_player1->m_holdingButtons[1],
+                    GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+
+            if(sm.straightFlyP2 &&
+                ((bgl->m_player2->getYVelocity() < -sm.straightFlyThresholdP2 && !bgl->m_player2->m_holdingButtons[1] &&
+                     !bgl->m_player2->m_isUpsideDown) ||
+                    (bgl->m_player2->getYVelocity() > sm.straightFlyThresholdP2 &&
+                        bgl->m_player2->m_holdingButtons[1] && !bgl->m_player2->m_isUpsideDown) ||
+                    (bgl->m_player2->getYVelocity() > sm.straightFlyThresholdP2 &&
+                        !bgl->m_player2->m_holdingButtons[1] && bgl->m_player2->m_isUpsideDown) ||
+                    (bgl->m_player2->getYVelocity() < -sm.straightFlyThresholdP2 &&
+                        bgl->m_player2->m_holdingButtons[1] && bgl->m_player2->m_isUpsideDown)))
+                bgl->queueButton(static_cast<int>(PlayerButton::Jump), !bgl->m_player2->m_holdingButtons[1],
+                    !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+        }
+
+        if(sm.autoclickerP1) {
+            if(sm.autoclickerHoldingP1 && sm.autoclickerTimerP1 >= sm.autoclickerHoldP1) {
+                if(!sm.autoclickerSwiftP1)
+                    bgl->queueButton(static_cast<int>(PlayerButton::Jump), false,
+                        GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                else {
+                    bgl->queueButton(static_cast<int>(PlayerButton::Jump), true,
+                        GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                    bgl->queueButton(static_cast<int>(PlayerButton::Jump), false,
+                        GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                }
+                sm.autoclickerHoldingP1 = false;
+                sm.autoclickerTimerP1   = 0;
+            }
+            if(!sm.autoclickerHoldingP1 && sm.autoclickerTimerP1 >= sm.autoclickerEveryP1) {
+                if(!sm.autoclickerSwiftP1)
+                    bgl->queueButton(static_cast<int>(PlayerButton::Jump), true,
+                        GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                else {
+                    bgl->queueButton(static_cast<int>(PlayerButton::Jump), true,
+                        GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                    bgl->queueButton(static_cast<int>(PlayerButton::Jump), false,
+                        GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                }
+                sm.autoclickerHoldingP1 = true;
+                sm.autoclickerTimerP1   = 0;
+            }
+            sm.autoclickerTimerP1++;
+        }
+        if(sm.autoclickerP2) {
+            if(sm.autoclickerHoldingP2 && sm.autoclickerTimerP2 >= sm.autoclickerHoldP2) {
+                if(!sm.autoclickerSwiftP2)
+                    bgl->queueButton(static_cast<int>(PlayerButton::Jump), false,
+                        !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                else {
+                    bgl->queueButton(static_cast<int>(PlayerButton::Jump), true,
+                        !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                    bgl->queueButton(static_cast<int>(PlayerButton::Jump), false,
+                        !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                }
+                sm.autoclickerHoldingP2 = false;
+                sm.autoclickerTimerP2   = 0;
+            }
+            if(!sm.autoclickerHoldingP2 && sm.autoclickerTimerP2 >= sm.autoclickerEveryP2) {
+                if(!sm.autoclickerSwiftP2)
+                    bgl->queueButton(static_cast<int>(PlayerButton::Jump), true,
+                        !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                else {
+                    bgl->queueButton(static_cast<int>(PlayerButton::Jump), true,
+                        !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                    bgl->queueButton(static_cast<int>(PlayerButton::Jump), false,
+                        !GameManager::sharedState()->getGameVariable(GameVar::Flip2PlayerControls), 0.0);
+                }
+                sm.autoclickerHoldingP2 = true;
+                sm.autoclickerTimerP2   = 0;
+            }
+            sm.autoclickerTimerP2++;
+        }
+
+        runMaintainGravity();
+    });
 };

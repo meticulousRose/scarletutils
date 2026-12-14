@@ -36,8 +36,7 @@ void StateManager::initialize() {
 
     layoutModeColorBackground =
         Mod::get()->getSavedValue<cocos2d::ccColor3B>("layoutModeColorBackground", {160, 160, 160});
-    layoutModeColorGround =
-        Mod::get()->getSavedValue<cocos2d::ccColor3B>("layoutModeColorGround", {160, 160, 160});
+    layoutModeColorGround = Mod::get()->getSavedValue<cocos2d::ccColor3B>("layoutModeColorGround", {160, 160, 160});
 
     flipOnDeath         = false;
     flipOnDeathBoth     = false;
