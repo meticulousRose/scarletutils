@@ -1,9 +1,5 @@
 # Changelog
 
-# 2.5.5
-- Fix level fade only occurring once
-- Sharper lettering for Mac and iOS
-
 # 2.5.4
 - Fix mobile touch issues
 - Slight performance improvements

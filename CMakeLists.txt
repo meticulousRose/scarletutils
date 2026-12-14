@@ -33,5 +33,3 @@ CPMAddPackage("gh:meticulousRose/gd-imgui-cocos#da7878e6f8306c9ba611a6a4b33042ec
 target_link_libraries(${PROJECT_NAME} imgui-cocos)
 
 setup_geode_mod(${PROJECT_NAME})
-
-set_target_properties(${PROJECT_NAME} PROPERTIES DISABLE_PRECOMPILE_HEADERS ON)
