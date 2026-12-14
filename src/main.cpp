@@ -6,7 +6,7 @@ import GUI;
 $on_mod (Loaded) {
     listenForKeybindSettingPresses(
         "scarlet.utils/menu",
-        [](Keybind const& keybind, bool down, bool repeat, double timestamp) {
+        [](const Keybind& keybind, bool down, bool repeat, double timestamp) {
             if(down && !repeat)
                 ImGuiCocos::get().toggle();
         }
@@ -20,12 +20,8 @@ $on_mod (Loaded) {
 
     ImGuiCocos::get()
        .setup(
-            [] {
-                ScarletUtilsGUI::setup();
-            }
+            [] { ScarletUtilsGUI::setup(); }
         ).draw(
-            [] {
-                ScarletUtilsGUI::draw();
-            }
+            [] { ScarletUtilsGUI::draw(); }
         ).setVisible(false); // hide on launch
 }
